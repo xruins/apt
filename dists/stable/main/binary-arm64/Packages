@@ -1,15 +1,15 @@
 Package: vmagent
-Version: 1.158.0
+Version: 1.159.0
 Architecture: arm64
 Maintainer: Repo Maintainer <you@example.com>
-Installed-Size: 45053
+Installed-Size: 45593
 Homepage: https://github.com/VictoriaMetrics/VictoriaMetrics
 Priority: optional
 Section: net
-Filename: pool/main/v/vmagent/vmagent_1.158.0_arm64.deb
-Size: 21962068
-SHA256: ddf76cb260e177249103dcb4d76cb7f58c25a88399991578a5b2b6df383a3335
-SHA1: 60596badfda99874cd0799036bbdb3155686b50e
-MD5sum: 69a4411bf9231b0eefbe27b7e7ac288d
+Filename: pool/main/v/vmagent/vmagent_1.159.0_arm64.deb
+Size: 22276646
+SHA256: dbbd94ee6e82e17046e20cd51487beb1a42f47e13ff55cb53303668e37bd75fc
+SHA1: 427558286628ab0df461ee7d2fea78629b9f2f02
+MD5sum: 0d839c59a9b3d64d6fed8913c12ca411
 Description: VictoriaMetrics vmagent (Unofficial build)
 

@@ -1,28 +1,28 @@
 Origin: MyPersonalRepo
 Label: MyRepo
 Codename: stable
-Date: Tue, 08 Dec 2026 00:25:30 UTC
+Date: Tue, 22 Dec 2026 00:23:09 UTC
 Architectures: amd64 arm64
 Components: main
 Description: My automated apt repository
 MD5Sum:
- ba2180d941b4cf78b29db81d11a1e9d8 985 main/binary-amd64/Packages
- 5ec15c98decc9b8b2c12ed6812ff0373 543 main/binary-amd64/Packages.gz
+ e1426084ba000a7cbea43db59da80178 985 main/binary-amd64/Packages
+ ae1caaf9d65e3bfb919cef6b36e244bc 542 main/binary-amd64/Packages.gz
  c931f463eecb7b7dfea361c0955bb0e9 114 main/binary-amd64/Release
- b6f670fec0544bec8ca4f3565e33270b 504 main/binary-arm64/Packages
- 6b5950b100c788962fd4dc95b3692775 362 main/binary-arm64/Packages.gz
+ 8caba0b49c59ac7adcdae480026e4f99 504 main/binary-arm64/Packages
+ b6e1e86f6beb719ba14f692559827c84 365 main/binary-arm64/Packages.gz
  3879a1104203e660a91555f682f2d8af 114 main/binary-arm64/Release
 SHA1:
- b97401eb334c244865887f750d943c17c6e87059 985 main/binary-amd64/Packages
- 5049596fc8f3113b635eae9bcb9870c5445f5fab 543 main/binary-amd64/Packages.gz
+ 462f8141c345b0f9352ffab75b2ef2122b306fb4 985 main/binary-amd64/Packages
+ ccb9bbd7f0bf46f143814a1b01cd59ebbf5f2c5b 542 main/binary-amd64/Packages.gz
  2634eb794c779785a5d3e8fcb67aad070d952d32 114 main/binary-amd64/Release
- 2049f08e811d31c7eb63a8d271db3637c63d737c 504 main/binary-arm64/Packages
- 6fd9fd4e3b77050dea186a56d60258d9b3e67b55 362 main/binary-arm64/Packages.gz
+ 2a7ca79013858acfecad055c6b806078c6a7ad6e 504 main/binary-arm64/Packages
+ 3ddba03d951ace3a8ee9bf9df6ffcaee82d0194e 365 main/binary-arm64/Packages.gz
  b9a4bf2f8184b389531957c45c3886fcdabb74b5 114 main/binary-arm64/Release
 SHA256:
- 77c3adcc9ce27916223080b64fc9c16f9015684aa6c6a8083f7504571b6abbee 985 main/binary-amd64/Packages
- f7ab63a854d8092cf8753acbeac02c6c133d62e1c190aae96e001a1d459d5980 543 main/binary-amd64/Packages.gz
+ 95e13b05b6761e3e5e42a283b614f1a07a82adaea9379f9970ec5d6cff883f23 985 main/binary-amd64/Packages
+ 9452ae347c0b8a2cb1f751fb85d099a35ba396b0eb624f297368b97638f70948 542 main/binary-amd64/Packages.gz
  be0876e62c3ece519f1551932eb1e9f90b495cef9a96cde53af66e289249fac1 114 main/binary-amd64/Release
- 98b125706b97ffd718453308d801169855b56d975ab9c5f425d4a32fd716a469 504 main/binary-arm64/Packages
- 1ea0fcaa3d9e754a8a689c3ad0a7640f0989a9a96cb6bb2c5510ce733ac6db8c 362 main/binary-arm64/Packages.gz
+ 875da0e400d506b8d130a55ded6bd2531cc2534e6ea230a72edf8d7078b9d291 504 main/binary-arm64/Packages
+ e41e8c109daa50e0425e3686ea85e38b97d0392275c4654ea165c25120421ba3 365 main/binary-arm64/Packages.gz
  e516d3fb925e0d96a5efb2bfd7717e8d3003a66da09e9b6777e18d2b8b5529bb 114 main/binary-arm64/Release

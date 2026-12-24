@@ -8,10 +8,26 @@ Priority: optional
 Section: video
 Filename: pool/main/a/ab-av1/ab-av1_0.12.0_amd64.deb
 Size: 1247692
-SHA256: 92ac764d16a8cea1dc1a48d22e253ddf2095a40f4160e36adf6e4782b44721f4
-SHA1: ea0fda4edfec065d40091b9bf50ae9c59afe4aeb
-MD5sum: 96f5e1845f5715eb47328142d0af3eab
+SHA256: b1e45d587505e4e75c2aeace515270a11e400da960048fad8666b85e7ab79342
+SHA1: c12462b2259b705e678f4d3c28d8811c7c258599
+MD5sum: 9b98708f86ce13bf4e9406fae060fb5b
 Description: AV1 encoding helper tool (Unofficial build)
+
+Package: sshoq
+Version: 0.6.0
+Architecture: amd64
+Maintainer: Repo Maintainer <you@example.com>
+Installed-Size: 27978
+Depends: libc6 (>= 2.34), libcrypt1
+Homepage: https://github.com/h4sh5/sshoq
+Priority: optional
+Section: net
+Filename: pool/main/s/sshoq/sshoq_0.6.0_amd64.deb
+Size: 13596872
+SHA256: 0474df6966b9f72aca2cd1360c0e6295efd913adf8b875773ce671680b60e97a
+SHA1: b948fa31b5a075f00b423776875d2fa56d86a3eb
+MD5sum: 07bf6840408d42f2d2260301f3373b42
+Description: SSHOQ client and server (Unofficial build)
 
 Package: vmagent
 Version: 1.159.0
@@ -22,9 +38,9 @@ Homepage: https://github.com/VictoriaMetrics/VictoriaMetrics
 Priority: optional
 Section: net
 Filename: pool/main/v/vmagent/vmagent_1.159.0_amd64.deb
-Size: 23749816
-SHA256: 9d2d60eb08738b9423204b532b9c26831be2aa205870b685650ab1844a3eb04d
-SHA1: 74101fdfa6cbd51bb7576edeac6047a9d82702f9
-MD5sum: 969dc809b08a2919da39e009a039f9ff
+Size: 23749814
+SHA256: 7fdc710471db816d68078369b4d67bf7dd9b2f06062c0157e970637cd0d4de70
+SHA1: 47209d48309f0e9bdf5aba9618f72deb6c486a6f
+MD5sum: 32e6e8c0cb49dd0dbcc2f3a155a0f72e
 Description: VictoriaMetrics vmagent (Unofficial build)
 

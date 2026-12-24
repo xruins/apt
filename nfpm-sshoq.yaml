@@ -1,0 +1,26 @@
+name: "sshoq"
+arch: "${ARCH}"
+platform: "linux"
+version: "${VERSION}"
+section: "net"
+priority: "optional"
+maintainer: "Repo Maintainer <you@example.com>"
+description: "SSHOQ client and server (Unofficial build)"
+homepage: "https://github.com/h4sh5/sshoq"
+license: "Apache-2.0"
+depends:
+  - "libc6 (>= 2.34)"
+  - "libcrypt1"
+contents:
+  - src: "./sshoq"
+    dst: "/usr/bin/sshoq"
+  - src: "./sshoq-server"
+    dst: "/usr/sbin/sshoq-server"
+  - src: "./sshoq-server-wrapper"
+    dst: "/usr/libexec/sshoq/sshoq-server"
+    file_info:
+      mode: 0755
+  - src: "./sshoq.service"
+    dst: "/lib/systemd/system/sshoq.service"
+    file_info:
+      mode: 0644

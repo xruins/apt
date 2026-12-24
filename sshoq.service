@@ -1,0 +1,16 @@
+[Unit]
+Description=SSH over QUIC server
+After=network.target
+
+[Service]
+ExecStart=/usr/libexec/sshoq/sshoq-server
+KillMode=process
+Restart=on-failure
+Type=simple
+RuntimeDirectory=sshoq
+RuntimeDirectoryMode=0700
+StateDirectory=sshoq
+StateDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target

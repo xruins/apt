@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+state_dir=/var/lib/sshoq
+url_path_file=$state_dir/url-path
+
+if [ ! -s "$url_path_file" ]; then
+  umask 077
+  cat /proc/sys/kernel/random/uuid > "$url_path_file.tmp"
+  mv "$url_path_file.tmp" "$url_path_file"
+fi
+
+IFS= read -r url_path < "$url_path_file"
+cert_file=$state_dir/cert.pem
+key_file=$state_dir/priv.key
+set -- -cert "$cert_file" -key "$key_file" -url-path "/$url_path" "$@"
+
+if [ ! -e "$cert_file" ] && [ ! -e "$key_file" ]; then
+  set -- -generate-selfsigned-cert "$@"
+elif [ ! -s "$cert_file" ] || [ ! -s "$key_file" ]; then
+  echo "Both $cert_file and $key_file must exist and be non-empty" >&2
+  exit 1
+fi
+
+exec /usr/sbin/sshoq-server "$@"

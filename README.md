@@ -23,17 +23,10 @@ sudo apt-get update
 sudo apt-get install -y ab-av1 vmagent sshoq
 ```
 
-`sshoq` includes the client, server, and a systemd unit. The service is not
-started automatically. The upstream client requires glibc 2.34 or newer.
-Before enabling the service, configure the server certificate,
-key, and URL path using `sudo systemctl edit sshoq`:
-
-```ini
-[Service]
-ExecStart=
-ExecStart=/usr/sbin/sshoq-server -cert /path/to/cert.pem -key /path/to/priv.key -url-path /your-unique-path
-```
-
-Then run `sudo systemctl enable --now sshoq`. See the
+`sshoq` includes the client, server, and a systemd unit. The service generates
+a self-signed certificate and a unique UUIDv4 URL path on first start, storing
+them under `/var/lib/sshoq`. Enable it with `sudo systemctl enable --now sshoq`;
+the URL path is available in `/var/lib/sshoq/url-path` and the server log.
+The upstream client requires glibc 2.34 or newer. See the
 [upstream documentation](https://github.com/h4sh5/sshoq#deploying-an-sshoq-server)
 for server configuration and certificate options.

@@ -16,6 +16,10 @@ contents:
     dst: "/usr/bin/sshoq"
   - src: "./sshoq-server"
     dst: "/usr/sbin/sshoq-server"
+  - src: "./sshoq-server-wrapper"
+    dst: "/usr/libexec/sshoq/sshoq-server"
+    file_info:
+      mode: 0755
   - src: "./sshoq.service"
     dst: "/lib/systemd/system/sshoq.service"
     file_info:

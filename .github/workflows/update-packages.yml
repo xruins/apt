@@ -184,4 +184,4 @@ jobs:
           publish_dir: ./
           publish_branch: gh-pages
           keep_files: true
-          exclude_assets: '.github,nfpm.yaml,nfpm-vmagent.yaml,nfpm-sshoq.yaml,sshoq.service,private.key,.gitattributes,conf,db'
+          exclude_assets: '.github,nfpm.yaml,nfpm-vmagent.yaml,nfpm-sshoq.yaml,sshoq.service,sshoq-server-wrapper,private.key,.gitattributes,conf,db'

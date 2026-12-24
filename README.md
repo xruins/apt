@@ -20,5 +20,20 @@ echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/xruins-apt.gpg] https:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y ab-av1 vmagent
+sudo apt-get install -y ab-av1 vmagent sshoq
 ```
+
+`sshoq` includes the client, server, and a systemd unit. The service is not
+started automatically. The upstream client requires glibc 2.34 or newer.
+Before enabling the service, configure the server certificate,
+key, and URL path using `sudo systemctl edit sshoq`:
+
+```ini
+[Service]
+ExecStart=
+ExecStart=/usr/sbin/sshoq-server -cert /path/to/cert.pem -key /path/to/priv.key -url-path /your-unique-path
+```
+
+Then run `sudo systemctl enable --now sshoq`. See the
+[upstream documentation](https://github.com/h4sh5/sshoq#deploying-an-sshoq-server)
+for server configuration and certificate options.

@@ -30,17 +30,22 @@ jobs:
 
           AB_AV1_TAG=$(gh release view --repo alexheretic/ab-av1 --json tagName --jq .tagName)
           VMAGENT_TAG=$(gh release view --repo VictoriaMetrics/VictoriaMetrics --json tagName --jq .tagName)
+          SSHOQ_TAG=$(gh release view --repo h4sh5/sshoq --json tagName --jq .tagName)
           AB_AV1_VERSION=${AB_AV1_TAG#v}
           VMAGENT_VERSION=${VMAGENT_TAG#v}
+          SSHOQ_VERSION=${SSHOQ_TAG#v}
 
           echo "Latest ab-av1: $AB_AV1_VERSION"
           echo "Latest vmagent: $VMAGENT_VERSION"
+          echo "Latest sshoq: $SSHOQ_VERSION"
 
           {
             echo "AB_AV1_TAG=$AB_AV1_TAG"
             echo "AB_AV1_VERSION=$AB_AV1_VERSION"
             echo "VMAGENT_TAG=$VMAGENT_TAG"
             echo "VMAGENT_VERSION=$VMAGENT_VERSION"
+            echo "SSHOQ_TAG=$SSHOQ_TAG"
+            echo "SSHOQ_VERSION=$SSHOQ_VERSION"
           } >> "$GITHUB_ENV"
 
           # The index is rebuilt from scratch on every run, so every package must be
@@ -60,7 +65,9 @@ jobs:
 
           if published amd64 ab-av1 "$AB_AV1_VERSION" \
             && published amd64 vmagent "$VMAGENT_VERSION" \
-            && published arm64 vmagent "$VMAGENT_VERSION"; then
+            && published arm64 vmagent "$VMAGENT_VERSION" \
+            && published amd64 sshoq "$SSHOQ_VERSION" \
+            && published arm64 sshoq "$SSHOQ_VERSION"; then
             echo "Published index is up to date. Exiting."
             echo "SKIP_DEPLOY=true" >> "$GITHUB_ENV"
           fi
@@ -145,6 +152,30 @@ jobs:
           build_arch amd64
           build_arch arm64
 
+      - name: Build sshoq
+        if: env.SKIP_DEPLOY != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          build_arch() {
+            local arch=$1 upstream_arch=$2
+            local asset="sshoq_${SSHOQ_VERSION}_linux_${upstream_arch}.tar.gz"
+
+            gh release download "$SSHOQ_TAG" --repo h4sh5/sshoq --pattern "$asset"
+            tar -xzf "$asset" sshoq sshoq-server
+            chmod +x sshoq sshoq-server
+
+            ARCH="$arch" VERSION="$SSHOQ_VERSION" nfpm pkg --config nfpm-sshoq.yaml --packager deb --target "sshoq_${SSHOQ_VERSION}_${arch}.deb"
+            reprepro includedeb stable "sshoq_${SSHOQ_VERSION}_${arch}.deb"
+
+            rm "$asset" "sshoq_${SSHOQ_VERSION}_${arch}.deb" sshoq sshoq-server
+          }
+
+          build_arch amd64 x86_64
+          build_arch arm64 arm64
+
       - name: Deploy to GitHub Pages
         if: env.SKIP_DEPLOY != 'true'
         uses: peaceiris/actions-gh-pages@v3
@@ -153,4 +184,4 @@ jobs:
           publish_dir: ./
           publish_branch: gh-pages
           keep_files: true
-          exclude_assets: '.github,nfpm.yaml,nfpm-vmagent.yaml,private.key,.gitattributes,conf,db'
+          exclude_assets: '.github,nfpm.yaml,nfpm-vmagent.yaml,nfpm-sshoq.yaml,sshoq.service,private.key,.gitattributes,conf,db'

@@ -20,7 +20,7 @@ echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/xruins-apt.gpg] https:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y ab-av1 vmagent sshoq
+sudo apt-get install -y ab-av1 vmagent sshoq zipcepter
 ```
 
 `sshoq` includes the client, server, and a systemd unit. The service generates

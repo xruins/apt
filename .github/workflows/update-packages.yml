@@ -31,13 +31,22 @@ jobs:
           AB_AV1_TAG=$(gh release view --repo alexheretic/ab-av1 --json tagName --jq .tagName)
           VMAGENT_TAG=$(gh release view --repo VictoriaMetrics/VictoriaMetrics --json tagName --jq .tagName)
           SSHOQ_TAG=$(gh release view --repo h4sh5/sshoq --json tagName --jq .tagName)
+          ZIPCEPTER_RELEASE=$(gh release view --repo xruins/zipcepter --json tagName,publishedAt)
+          ZIPCEPTER_TAG=$(jq -r .tagName <<< "$ZIPCEPTER_RELEASE")
+          ZIPCEPTER_PUBLISHED_AT=$(jq -r .publishedAt <<< "$ZIPCEPTER_RELEASE")
+          if [[ ! "$ZIPCEPTER_TAG" =~ ^build-[0-9a-f]{40}$ ]]; then
+            echo "Unexpected zipcepter release tag: $ZIPCEPTER_TAG" >&2
+            exit 1
+          fi
           AB_AV1_VERSION=${AB_AV1_TAG#v}
           VMAGENT_VERSION=${VMAGENT_TAG#v}
           SSHOQ_VERSION=${SSHOQ_TAG#v}
+          ZIPCEPTER_VERSION="0~git$(date -u -d "$ZIPCEPTER_PUBLISHED_AT" +%Y%m%d%H%M%S)+${ZIPCEPTER_TAG#build-}"
 
           echo "Latest ab-av1: $AB_AV1_VERSION"
           echo "Latest vmagent: $VMAGENT_VERSION"
           echo "Latest sshoq: $SSHOQ_VERSION"
+          echo "Latest zipcepter: $ZIPCEPTER_VERSION"
 
           {
             echo "AB_AV1_TAG=$AB_AV1_TAG"
@@ -46,6 +55,8 @@ jobs:
             echo "VMAGENT_VERSION=$VMAGENT_VERSION"
             echo "SSHOQ_TAG=$SSHOQ_TAG"
             echo "SSHOQ_VERSION=$SSHOQ_VERSION"
+            echo "ZIPCEPTER_TAG=$ZIPCEPTER_TAG"
+            echo "ZIPCEPTER_VERSION=$ZIPCEPTER_VERSION"
           } >> "$GITHUB_ENV"
 
           # The index is rebuilt from scratch on every run, so every package must be
@@ -67,7 +78,9 @@ jobs:
             && published amd64 vmagent "$VMAGENT_VERSION" \
             && published arm64 vmagent "$VMAGENT_VERSION" \
             && published amd64 sshoq "$SSHOQ_VERSION" \
-            && published arm64 sshoq "$SSHOQ_VERSION"; then
+            && published arm64 sshoq "$SSHOQ_VERSION" \
+            && published amd64 zipcepter "$ZIPCEPTER_VERSION" \
+            && published arm64 zipcepter "$ZIPCEPTER_VERSION"; then
             echo "Published index is up to date. Exiting."
             echo "SKIP_DEPLOY=true" >> "$GITHUB_ENV"
           fi
@@ -176,6 +189,28 @@ jobs:
           build_arch amd64 x86_64
           build_arch arm64 arm64
 
+      - name: Build zipcepter
+        if: env.SKIP_DEPLOY != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          build_arch() {
+            local arch=$1
+            gh release download "$ZIPCEPTER_TAG" --repo xruins/zipcepter \
+              --pattern "zipcepter-linux-${arch}" --output zipcepter
+            chmod +x zipcepter
+
+            ARCH="$arch" VERSION="$ZIPCEPTER_VERSION" nfpm pkg --config nfpm-zipcepter.yaml --packager deb --target "zipcepter_${ZIPCEPTER_VERSION}_${arch}.deb"
+            reprepro includedeb stable "zipcepter_${ZIPCEPTER_VERSION}_${arch}.deb"
+
+            rm zipcepter "zipcepter_${ZIPCEPTER_VERSION}_${arch}.deb"
+          }
+
+          build_arch amd64
+          build_arch arm64
+
       - name: Deploy to GitHub Pages
         if: env.SKIP_DEPLOY != 'true'
         uses: peaceiris/actions-gh-pages@v3
@@ -184,4 +219,4 @@ jobs:
           publish_dir: ./
           publish_branch: gh-pages
           keep_files: true
-          exclude_assets: '.github,nfpm.yaml,nfpm-vmagent.yaml,nfpm-sshoq.yaml,sshoq.service,sshoq-server-wrapper,private.key,.gitattributes,conf,db'
+          exclude_assets: '.github,nfpm.yaml,nfpm-vmagent.yaml,nfpm-sshoq.yaml,nfpm-zipcepter.yaml,sshoq.service,sshoq-server-wrapper,private.key,.gitattributes,conf,db'

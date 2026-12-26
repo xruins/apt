@@ -1,0 +1,13 @@
+name: "zipcepter"
+arch: "${ARCH}"
+platform: "linux"
+version: "${VERSION}"
+version_schema: "none"
+section: "utils"
+priority: "optional"
+maintainer: "Repo Maintainer <you@example.com>"
+description: "ZIP archive extraction tool"
+homepage: "https://github.com/xruins/zipcepter"
+contents:
+  - src: "./zipcepter"
+    dst: "/usr/bin/zipcepter"

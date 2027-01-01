@@ -8,10 +8,10 @@ Homepage: https://github.com/h4sh5/sshoq
 Priority: optional
 Section: net
 Filename: pool/main/s/sshoq/sshoq_0.6.0_arm64.deb
-Size: 12316000
-SHA256: 196ca9d614da9cfcbba49d9a2e2cba8c6a940d36fee86cb1ffb15791ed0d9bfa
-SHA1: b323db36c29ab4777d05dfd7287554f0ba397d04
-MD5sum: a6d81f52f089d1dc151278aee2f6a199
+Size: 12315992
+SHA256: c3da4432fb0eea056afc3c9c439ac7ae9cf274926976e39672fba4e7528a882d
+SHA1: 79c227614d9824d672d19cd12308c5f2322f0552
+MD5sum: 2e5ba0b95e5af9294d30c25e6d038761
 Description: SSHOQ client and server (Unofficial build)
 
 Package: vmagent
@@ -24,23 +24,23 @@ Priority: optional
 Section: net
 Filename: pool/main/v/vmagent/vmagent_1.159.0_arm64.deb
 Size: 22276646
-SHA256: de89220b2a6c9a884055bb3e526e2535f3a7f306cde4fbd14fcf0d4ad2772f37
-SHA1: fa691a554e6db8e9e3e738f3b0afb045395b5170
-MD5sum: dc171882ad0c396b601dba53e90a8bd0
+SHA256: 012378f14edb21f669c6c60fd9d47a54e613faa223d03ca27dc8cbf75e91b819
+SHA1: 6e2b04852c2b5444edc0b8c687dcf60b67363e9f
+MD5sum: 4f1235ed07655ff6c7d8cc1526e09284
 Description: VictoriaMetrics vmagent (Unofficial build)
 
 Package: zipcepter
-Version: 0~git20261226091808+12aa32a57f525f93cad5f2c0bf937d7ef8815c9a
+Version: 0~git20270101063228+4a11583e1dca8072db7e8fa8d23da80fa09f7035
 Architecture: arm64
 Maintainer: Repo Maintainer <you@example.com>
 Installed-Size: 8768
 Homepage: https://github.com/xruins/zipcepter
 Priority: optional
 Section: utils
-Filename: pool/main/z/zipcepter/zipcepter_0~git20261226091808+12aa32a57f525f93cad5f2c0bf937d7ef8815c9a_arm64.deb
-Size: 3648908
-SHA256: 5bffc4aa45e06c936819986a69cbcbff1c1b5f8cf525d7c7e4b85ed3a5747f7c
-SHA1: 4d5f92fa7e383e89d4ef211b5535dbed8d12d432
-MD5sum: 6ebed57437df86e255e4e772e352b4d5
+Filename: pool/main/z/zipcepter/zipcepter_0~git20270101063228+4a11583e1dca8072db7e8fa8d23da80fa09f7035_arm64.deb
+Size: 3653560
+SHA256: 13e58a952f28169c49ddbef335f7101a975fb3631098423350df0b375c043ef2
+SHA1: 88c5863ef6c23921bdf1a2691bd73c05c9df1d33
+MD5sum: 01ccb8f949b59223e71c4b249f14b6ec
 Description: ZIP archive extraction tool
 

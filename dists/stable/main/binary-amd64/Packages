@@ -7,10 +7,10 @@ Homepage: https://github.com/alexheretic/ab-av1
 Priority: optional
 Section: video
 Filename: pool/main/a/ab-av1/ab-av1_0.12.0_amd64.deb
-Size: 1247690
-SHA256: 93f5891cddfeae322fa5b1108eb23b2ff0047e26b5c1bb4ccddfb66a6aa3bfd6
-SHA1: 34e73fdbe6d50ccddeeadaa8fcf341b67f7da8bc
-MD5sum: fc79dfe7c9571d3b76be9d9cb126570e
+Size: 1247694
+SHA256: 7e1b630cee1e2621763015800db00e0f10dd39d7e9a82bfeca7f420c7879816e
+SHA1: 022d23eb153e3acd46f55ad7c2cd3b1f975b55e7
+MD5sum: ccdf241fcb6e38f553ec46873cf65680
 Description: AV1 encoding helper tool (Unofficial build)
 
 Package: sshoq
@@ -23,10 +23,10 @@ Homepage: https://github.com/h4sh5/sshoq
 Priority: optional
 Section: net
 Filename: pool/main/s/sshoq/sshoq_0.6.0_amd64.deb
-Size: 13596878
-SHA256: c68700ac18b2481068c90d8a3748d434bbaffe37294c21b02ce3e4a32b836280
-SHA1: 3e4b27151ec2228e83d15642b4ebdc466dba1441
-MD5sum: 36c010d1fed7da4b9e633db1498f7235
+Size: 13596874
+SHA256: b4ff7cdd9222c12008361cb905f67ceb978adb1e44356385bae6a51ed864c852
+SHA1: 1eb7f89d3fea79e73857d2b724f00545eb72b934
+MD5sum: f7cc86406bda517be72c9235f53d1cea
 Description: SSHOQ client and server (Unofficial build)
 
 Package: vmagent
@@ -39,23 +39,23 @@ Priority: optional
 Section: net
 Filename: pool/main/v/vmagent/vmagent_1.159.0_amd64.deb
 Size: 23749816
-SHA256: fd7f19a4ae0ccb653e6079baa1c3b45cbb26c4e11dcb3a7cadaf49faa2cfcd3a
-SHA1: c94ecdae28e2a576985b3daab4608b278ba7b0f4
-MD5sum: 06fe1b53bae1c37db5763c07fb0f3514
+SHA256: 8ef47d65f35de93ba797a29638d4fdc44e3966c2081db89ae864596c116727ae
+SHA1: 96c574ca6e6f9a94cd4e94d1fc5073b5ea3e5c5e
+MD5sum: c323aac6fa8bba4e3bd08739f9d53ee9
 Description: VictoriaMetrics vmagent (Unofficial build)
 
 Package: zipcepter
-Version: 0~git20261226091808+12aa32a57f525f93cad5f2c0bf937d7ef8815c9a
+Version: 0~git20270101063228+4a11583e1dca8072db7e8fa8d23da80fa09f7035
 Architecture: amd64
 Maintainer: Repo Maintainer <you@example.com>
-Installed-Size: 9364
+Installed-Size: 9372
 Homepage: https://github.com/xruins/zipcepter
 Priority: optional
 Section: utils
-Filename: pool/main/z/zipcepter/zipcepter_0~git20261226091808+12aa32a57f525f93cad5f2c0bf937d7ef8815c9a_amd64.deb
-Size: 4008232
-SHA256: 6f46671bfca26ae384eca38f9a750948734927f70626b0b2fa0078031e20e12a
-SHA1: 3304b5cfec87e9181f2d793d0cd791a7eba7131c
-MD5sum: 3b6a0c61bc3cfff6f52e3bf2a8d7be85
+Filename: pool/main/z/zipcepter/zipcepter_0~git20270101063228+4a11583e1dca8072db7e8fa8d23da80fa09f7035_amd64.deb
+Size: 4011498
+SHA256: 6b1c507cd05d48eb7bac4e54640475f419a51b8d11899c1f608dc49bca4c0d08
+SHA1: c9eacfff2b32441764ea3759307f70197818ab0f
+MD5sum: c9e95d3bc5136dea2cad1bac962bb707
 Description: ZIP archive extraction tool
 
